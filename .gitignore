@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+.venv-linux/
+.venv_wsl/
+env/
+ENV/
+.pytest_cache/
+.vercel/
+
+# Environment & Secrets
+.env
+.env.local
+.knox_user_token*
+*.pem
+*.key
+
+# Local Data & Databases
+data/uploads/*
+!data/uploads/.gitkeep
+data/*.db
+data/*.sqlite
+chroma_db/*
+!chroma_db/.gitkeep
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

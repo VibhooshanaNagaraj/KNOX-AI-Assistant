@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KNOX AI – Knowledge Intelligence System</title>
+  <style>
+    :root { --bg: #0b0d13; --card: #181c2b; --violet: #8b5cf6; --blue: #3b82f6; --text: #f8fafc; --muted: #94a3b8; }
+    body { margin: 0; font-family: Inter, system-ui, sans-serif; background: var(--bg); color: var(--text); }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 2rem 1.25rem; }
+    .card { background: var(--card); border: 1px solid rgba(139,92,246,.25); border-radius: 14px; padding: 1.25rem; margin-bottom: 1.25rem; }
+    h1 { margin: 0 0 .35rem; background: linear-gradient(90deg, #f8fafc, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    input, button { padding: .65rem .9rem; border-radius: 10px; border: 1px solid rgba(139,92,246,.35); background: #131622; color: var(--text); }
+    button { background: linear-gradient(135deg, #7c3aed, #3b82f6); border: none; font-weight: 600; cursor: pointer; }
+    pre { white-space: pre-wrap; color: #e2e8f0; background: #0f121b; padding: 1rem; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>⚡ KNOX AI</h1>
+    <p style="color:var(--muted)">Knowledge Intelligence System — Secure Vercel Proxy</p>
+
+    <div class="card">
+      <label>User Access Token &amp; System Health:</label><br/><br/>
+      <input id="userToken" type="password" placeholder="Enter your KNOX User Token" style="width:65%" />
+      <button onclick="checkHealth()">Check Health</button>
+      <pre id="healthOut">Not checked yet.</pre>
+    </div>
+
+    <div class="card">
+      <h3>AI Intelligence Chat</h3>
+      <input id="question" type="text" placeholder="Ask a question across your indexed documents..." style="width:75%" />
+      <button onclick="askQuestion()">Ask</button>
+      <pre id="chatOut"></pre>
+    </div>
+  </div>
+  <script>
+    const authHeaders = (extra = {}) => {
+      const t = document.getElementById('userToken').value.trim();
+      return t ? { ...extra, 'X-KNOX-USER-TOKEN': t } : extra;
+    };
+    async function checkHealth() {
+      const r = await fetch('/api/knox?path=/health');
+      document.getElementById('healthOut').textContent = JSON.stringify(await r.json(), null, 2);
+    }
+    async function askQuestion() {
+      const q = document.getElementById('question').value;
+      const r = await fetch('/api/knox?path=/chat', {
+        method: 'POST',
+        headers: authHeaders({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify({ question: q })
+      });
+      document.getElementById('chatOut').textContent = JSON.stringify(await r.json(), null, 2);
+    }
+  </script>
+</body>
+</html>
